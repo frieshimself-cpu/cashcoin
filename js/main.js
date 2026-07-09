@@ -5,7 +5,7 @@
 
 const CONFIG = {
   // Token contract address (mint). Leave "" until launch → site shows "TBA".
-  CONTRACT_ADDRESS: "",
+  CONTRACT_ADDRESS: "3pZxyY6kgUrwac46dnb7ampsCnqVheBvoZEd2RnTpump",
 
   // Public wallet that receives creator rewards and sends the airdrops.
   // Leave "" until launch. When set, the site links it on Solscan and
@@ -267,7 +267,7 @@ async function fetchWalletBalance() {
     const sol = (lamports / 1e9).toFixed(2);
     $("#statsSub").innerHTML =
       `Every number below is verifiable on-chain. ` +
-      `Rewards wallet currently holds <strong style="color:var(--green-bright)">${sol} SOL</strong> pending the next drop.`;
+      `Rewards wallet currently holds <strong style="color:var(--gold-deep)">${sol} SOL</strong> pending the next drop.`;
   } catch {
     /* public RPC can rate-limit — fail silently, static copy remains */
   }
