@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASHCOIN ($CASH) — The Coin That Pays You Back</title>
+  <meta name="description" content="$CASH is the pump.fun memecoin that sends 100% of its creator rewards straight back to holders as SOL. No staking. No claiming. Just hold and get paid." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="CASHCOIN ($CASH) — Hold $CASH. Get paid SOL." />
+  <meta property="og:description" content="100% of pump.fun creator rewards are airdropped back to holders in SOL. Every payout is on-chain. Just hold." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💸</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="money-rain" id="moneyRain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav-logo">
+      <span class="nav-logo-emoji">💸</span>
+      <span class="nav-logo-text">CASH<span>COIN</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#stats">Payouts</a>
+      <a href="#proof">Proof</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#" class="btn btn-primary btn-sm" data-link="pumpfun" target="_blank" rel="noopener">
+      Buy on pump.fun
+    </a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-badge">💰 100% of creator rewards go to holders</div>
+      <h1 class="hero-title">
+        Hold <span class="accent">$CASH</span>.<br />
+        Get paid <span class="sol">SOL</span>.
+      </h1>
+      <p class="hero-sub">
+        Every trade of $CASH on pump.fun earns creator rewards.
+        Instead of the dev pocketing them, <strong>every single lamport is airdropped
+        back to holders</strong> — automatically, proportionally, on-chain.
+        No staking. No claiming. No dashboard. Just hold.
+      </p>
+
+      <div class="ca-box" id="caBox">
+        <span class="ca-label">CA</span>
+        <code class="ca-address" id="caAddress">Loading…</code>
+        <button class="ca-copy" id="caCopy" title="Copy contract address">Copy</button>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary" data-link="pumpfun" target="_blank" rel="noopener">💸 Buy $CASH</a>
+        <a href="#" class="btn btn-ghost" data-link="wallet" target="_blank" rel="noopener">🔎 View rewards wallet</a>
+      </div>
+
+      <div class="hero-scroll">▼</div>
+    </section>
+
+    <!-- ============ PAYOUT TICKER ============ -->
+    <div class="ticker-wrap" id="tickerWrap">
+      <div class="ticker" id="ticker"></div>
+    </div>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how">
+      <h2 class="section-title">How the money machine works</h2>
+      <p class="section-sub">Three steps. You only do the first one.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-emoji">🛒</div>
+          <h3>You buy &amp; hold $CASH</h3>
+          <p>
+            Grab $CASH on pump.fun and keep it in a self-custody wallet like
+            Phantom or Solflare. That's it — that's your whole job.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-emoji">⚙️</div>
+          <h3>Trading generates creator rewards</h3>
+          <p>
+            pump.fun pays coin creators a share of every trade's fees.
+            Most devs cash out. Ours doesn't keep a single SOL.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-emoji">🪂</div>
+          <h3>SOL rains on holders</h3>
+          <p>
+            100% of claimed rewards are airdropped straight to holders'
+            wallets in SOL, proportional to how much $CASH you hold.
+            Bigger bag, bigger drop.
+          </p>
+        </div>
+      </div>
+
+      <div class="flow-diagram" aria-hidden="true">
+        <span class="flow-node">Trades on pump.fun</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node">Creator rewards</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node flow-node-accent">Your wallet 💸</span>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="section" id="stats">
+      <h2 class="section-title">The payout scoreboard</h2>
+      <p class="section-sub" id="statsSub">Every number below is verifiable on-chain.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value"><span class="count" id="statSol">0</span> <span class="stat-unit">SOL</span></div>
+          <div class="stat-label">Distributed to holders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><span class="count" id="statPayouts">0</span></div>
+          <div class="stat-label">Airdrops completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><span class="count" id="statHolders">0</span></div>
+          <div class="stat-label">Wallets paid</div>
+        </div>
+        <div class="stat-card stat-card-accent">
+          <div class="stat-value" id="countdown">--:--:--</div>
+          <div class="stat-label">Until next drop 🪂</div>
+        </div>
+      </div>
+      <p class="demo-note" id="demoNote" hidden>* Sample numbers — live stats go up at launch. Every real payout will be linked on-chain below.</p>
+    </section>
+
+    <!-- ============ PROOF ============ -->
+    <section class="section" id="proof">
+      <h2 class="section-title">Don't trust. Verify.</h2>
+      <p class="section-sub">
+        The rewards wallet is public. Every claim in, every airdrop out —
+        all of it sits on Solana forever. Check the receipts yourself.
+      </p>
+
+      <div class="proof-actions">
+        <a href="#" class="btn btn-ghost" data-link="wallet" target="_blank" rel="noopener">Rewards wallet on Solscan ↗</a>
+        <a href="#" class="btn btn-ghost" data-link="chart" target="_blank" rel="noopener">Live chart ↗</a>
+      </div>
+
+      <div class="payout-table-wrap">
+        <table class="payout-table">
+          <thead>
+            <tr><th>When</th><th>Payout</th><th>Holders paid</th><th>Tx</th></tr>
+          </thead>
+          <tbody id="payoutRows"></tbody>
+        </table>
+      </div>
+      <p class="demo-note" id="payoutDemoNote" hidden>* Example rows — real payout history appears here after the first drop.</p>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <h2 class="section-title">FAQ</h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do I need to stake, claim, or register?</summary>
+          <p>
+            No. SOL is sent directly to the wallet that holds your $CASH.
+            You never sign anything, never visit a dashboard, never pay gas to claim.
+            If you hold, you get paid.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Where does the SOL come from?</summary>
+          <p>
+            pump.fun shares trading fees with coin creators ("creator rewards").
+            The $CASH creator claims those rewards and redistributes 100% of them
+            to holders. The more $CASH trades, the more SOL there is to rain.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>How often are payouts?</summary>
+          <p>
+            Drops happen on a regular cycle (see the countdown above) whenever
+            enough rewards have accrued to make the airdrop worth the network fees.
+            Every drop is announced and linked on-chain.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I hold on an exchange?</summary>
+          <p>
+            Don't. Airdrops go to the wallet holding the tokens — if that's an
+            exchange's wallet, the exchange gets your SOL. Use a self-custody
+            wallet like Phantom, Solflare, or Backpack.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Is there a minimum holding?</summary>
+          <p>
+            A small dust threshold applies so network fees don't eat micro-payouts.
+            Any meaningful bag qualifies. Exact threshold is posted with each drop.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Is this financial advice?</summary>
+          <p>
+            Absolutely not. $CASH is a memecoin — it's for fun, it has no intrinsic
+            value, and it can go to zero. Never spend money you can't afford to lose.
+            Do your own research.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ COMMUNITY ============ -->
+    <section class="section section-community" id="community">
+      <h2 class="section-title">Join the money printer</h2>
+      <p class="section-sub">Memes, payout announcements, and receipts.</p>
+      <div class="community-links">
+        <a href="#" class="community-card" data-link="twitter" target="_blank" rel="noopener">
+          <span class="community-emoji">𝕏</span><span>Twitter / X</span>
+        </a>
+        <a href="#" class="community-card" data-link="telegram" target="_blank" rel="noopener">
+          <span class="community-emoji">📨</span><span>Telegram</span>
+        </a>
+        <a href="#" class="community-card" data-link="pumpfun" target="_blank" rel="noopener">
+          <span class="community-emoji">💊</span><span>pump.fun</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <p class="footer-brand">💸 CASHCOIN</p>
+    <p class="footer-disclaimer">
+      $CASH is a memecoin created for entertainment. It is not an investment,
+      a security, or financial advice. Cryptocurrency is volatile and you can
+      lose everything you put in. Creator-reward distributions depend on
+      pump.fun's fee program and trading volume and are not guaranteed.
+      Always do your own research.
+    </p>
+    <p class="footer-copy">© <span id="year"></span> CASHCOIN — powered by holders, paid by volume.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
