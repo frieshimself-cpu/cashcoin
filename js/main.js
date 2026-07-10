@@ -5,7 +5,7 @@
 
 const CONFIG = {
   // Token contract address (mint). Leave "" until launch → site shows "TBA".
-  CONTRACT_ADDRESS: "3pZxyY6kgUrwac46dnb7ampsCnqVheBvoZEd2RnTpump",
+  CONTRACT_ADDRESS: "AsmDnWKL5PyyJfud5sRMMiJpbXmqqU9PGUYiJohkpump",
 
   // Public wallet that receives creator rewards and sends the airdrops.
   // Leave "" until launch. When set, the site links it on Solscan and
