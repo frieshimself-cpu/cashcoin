@@ -1,5 +1,5 @@
 /* ============================================================
-   CASHCOIN ($CASH) — main.js
+   CASHLESS ($CASHLESS) — main.js
    ⚙️  EVERYTHING YOU NEED TO EDIT IS IN THIS CONFIG BLOCK.
    ============================================================ */
 
@@ -267,7 +267,7 @@ async function fetchWalletBalance() {
     const sol = (lamports / 1e9).toFixed(2);
     $("#statsSub").innerHTML =
       `Every number below is verifiable on-chain. ` +
-      `Rewards wallet currently holds <strong style="color:var(--gold-deep)">${sol} SOL</strong> pending the next drop.`;
+      `Rewards wallet currently holds <strong style="color:var(--neon-bright)">${sol} SOL</strong> pending the next drop.`;
   } catch {
     /* public RPC can rate-limit — fail silently, static copy remains */
   }

@@ -1,4 +1,4 @@
-# 💸 CASHCOIN ($CASH) — Website
+# 💸 CASHLESS ($CASHLESS) — Website
 
 Landing page for a pump.fun memecoin whose whole gimmick is simple:
 **100% of the creator rewards get airdropped back to holders in SOL.**
